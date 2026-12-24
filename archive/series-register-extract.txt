@@ -1,0 +1,4 @@
+A191RG,"Gross domestic product","Fisher Price Index","Level",0,T10104:1|T10204:1|T10304:1|T10404:1|T10504:1|T10604:59|T10704:1,NONE
+B935RC,"Computers and peripheral equipment","Current Dollars","Level",-6,T10505:32|T50305:11|T50505:4|U50505:4,BB01RC|Y034RC
+B935RG,"Computers and peripheral equipment","Fisher Price Index","Level",0,T10504:32|T10604:30|T50304:11|T50504:4|U50504:4,NONE
+DCPPRG,"Personal computers/tablets and peripheral equipment","Fisher Price Index","Level",0,U20404:49,NONE

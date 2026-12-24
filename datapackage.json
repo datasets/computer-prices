@@ -1,0 +1,223 @@
+{
+  "name": "computer-prices",
+  "title": "US Computer Prices since 1959",
+  "description": "Computing that cost American businesses $1 million in 1959 cost about $130 by 2025, but almost all of the fall came before 2010. Official US price indexes for computers, adjusted for how much better the machines got.",
+  "keywords": [
+    "computer prices",
+    "cost of computing",
+    "computer price index",
+    "price of computers over time",
+    "Moore's law prices",
+    "technology prices history",
+    "BEA price index"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "US government work. BEA: \"Unless stated otherwise, the information posted on this website may be used or reproduced without specific permission.\"",
+      "path": "https://www.bea.gov/help/faq/147"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Bureau of Economic Analysis, National Income and Product Accounts, annual flat file",
+      "path": "https://apps.bea.gov/national/Release/TXT/NipaDataA.txt"
+    },
+    {
+      "title": "US Bureau of Economic Analysis, GDP and the national accounts",
+      "path": "https://www.bea.gov/data/gdp"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-24"
+  },
+  "resources": [
+    {
+      "path": "data/computer-prices.csv",
+      "name": "computer-prices",
+      "title": "Computer prices by year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year"
+          },
+          {
+            "name": "computer_price_index",
+            "type": "number",
+            "description": "Price of computers and related equipment bought by businesses, 2017 = 100, adjusted for quality (BEA series B935RG)"
+          },
+          {
+            "name": "home_computer_price_index",
+            "type": "number",
+            "description": "Price of personal computers, tablets and related equipment bought by households, 2017 = 100, adjusted for quality (BEA series DCPPRG). Starts in 1977"
+          },
+          {
+            "name": "gdp_price_index",
+            "type": "number",
+            "description": "Price of everything the US produces, 2017 = 100, for comparison (BEA series A191RG)"
+          },
+          {
+            "name": "business_spending_musd",
+            "type": "number",
+            "description": "What businesses spent on computers and related equipment, in millions of dollars of the day (BEA series B935RC)"
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "price-of-computing",
+      "title": "Computing that cost $1 million in 1959 cost about $130 by 2025",
+      "description": "What US businesses pay for the same amount of computer, starting from $1 million in 1959. Each gridline down is ten times cheaper. Not adjusted for general inflation.",
+      "resources": [
+        "computer-prices"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.computer_price_index)/813997.102*1000000",
+            "as": "v"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.4,
+              "color": "#111827"
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Cost",
+                  "format": "$,.0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1959 || datum.yr == 2025 || datum.yr == 2010"
+              },
+              {
+                "calculate": "datum.yr == 1959 ? '$1 million in 1959' : datum.yr == 2010 ? '$133 in 2010' : '$128 in 2025'",
+                "as": "label"
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 60,
+                  "color": "#111827"
+                }
+              },
+              {
+                "transform": [
+                  {
+                    "filter": "datum.yr == 1959"
+                  }
+                ],
+                "mark": {
+                  "type": "text",
+                  "align": "left",
+                  "dx": 10,
+                  "color": "#111827"
+                },
+                "encoding": {
+                  "text": {
+                    "field": "label"
+                  }
+                }
+              },
+              {
+                "transform": [
+                  {
+                    "filter": "datum.yr != 1959"
+                  }
+                ],
+                "mark": {
+                  "type": "text",
+                  "align": "center",
+                  "dy": -14,
+                  "color": "#111827"
+                },
+                "encoding": {
+                  "text": {
+                    "field": "label"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                1957,
+                2029
+              ],
+              "nice": false
+            },
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 7
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "scale": {
+              "type": "log",
+              "domain": [
+                60,
+                1500000
+              ]
+            },
+            "axis": {
+              "title": "Cost of the same computing (dollars)",
+              "format": "$,",
+              "values": [
+                100,
+                1000,
+                10000,
+                100000,
+                1000000
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}
