@@ -13,8 +13,8 @@ Computing that cost American businesses $1 million in 1959 cost about $130 by 20
 
 ## Caveats
 
-- **This is not the price on the box.** Statisticians estimate how much better each year's machines are and take that out. The result depends heavily on how well they do it.
-- The "$1 million to $130" figure is not adjusted for general inflation. After adjusting, the fall is larger.
+- **This is not the price on the box.** Statisticians estimate how much better each year's machines are and take that out. The result depends heavily on how well they do it, including for the flat stretch since 2010.
+- The "$1 million to $130" figure is not adjusted for general inflation. In 1959 money, the $130 would be about $15.
 - The index covers computers and related equipment such as printers and storage. It is not an index of AI chips, whose speed and price are in [AI Chips](https://datahub.io/core/ai-chips).
 
 ## Source and licence
