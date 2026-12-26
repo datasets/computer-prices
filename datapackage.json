@@ -159,13 +159,33 @@
               {
                 "transform": [
                   {
-                    "filter": "datum.yr != 1959"
+                    "filter": "datum.yr == 2010"
                   }
                 ],
                 "mark": {
                   "type": "text",
-                  "align": "center",
+                  "align": "right",
+                  "dy": 10,
+                  "color": "#111827",
+                  "dx": -10
+                },
+                "encoding": {
+                  "text": {
+                    "field": "label"
+                  }
+                }
+              },
+              {
+                "transform": [
+                  {
+                    "filter": "datum.yr == 2025"
+                  }
+                ],
+                "mark": {
+                  "type": "text",
+                  "align": "right",
                   "dy": -14,
+                  "dx": 6,
                   "color": "#111827"
                 },
                 "encoding": {
